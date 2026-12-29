@@ -295,77 +295,247 @@
     </div>
   </section>
 
-  <!-- Featured Showcase Section -->
-  <section class="featured-showcase" id="featured">
+  <!-- Interactive AI Engineering Bento Lab Section -->
+  <section class="ai-bento-section" id="ai-lab">
     <div class="section-header" data-aos="fade-up">
-      <span class="section-subtitle"><i class="fa-solid fa-layer-group"></i> Innovation Highlights</span>
-      <h2 class="section-title">Featured Projects</h2>
-      <p class="section-desc">Selected software applications & AI implementations built for performance</p>
+      <span class="section-subtitle"><i class="fa-solid fa-atom"></i> Interactive AI Lab</span>
+      <h2 class="section-title">Inside My <span class="gradient-text">Engineering Engine</span></h2>
+      <p class="section-desc">Explore how I architect, train, and ship intelligent systems — live & interactive</p>
     </div>
 
-    <div class="showcase-grid">
+    <div class="ai-bento-grid">
 
-      <!-- Project 1 -->
-      <div class="showcase-card" data-aos="fade-up" data-aos-delay="100">
-        <div class="showcase-img-box">
-          <img src="resumeweb.png" alt="Resume Creator Website" onerror="this.src='profileweb.png'">
-          <div class="showcase-overlay">
-            <a href="https://sanketsahane56.github.io/resume-creator-/" target="_blank" class="overlay-btn">
-              <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Live App
-            </a>
+      <!-- Card 1: Interactive ML Pipeline Simulator -->
+      <div class="bento-card bento-pipeline" data-aos="fade-up" data-aos-delay="50">
+        <div class="bento-card-head">
+          <div class="bento-head-left">
+            <span class="bento-kicker"><i class="fa-solid fa-diagram-next"></i> LIVE ARCHITECTURE</span>
+            <h3>AI / ML Pipeline Simulator</h3>
+          </div>
+          <div class="bento-head-actions">
+            <span class="pipeline-status-pill" id="pipeline-status"><span class="p-dot"></span> READY</span>
+            <button type="button" class="pipeline-run-btn" id="pipeline-run-btn" onclick="runAiPipeline()">
+              <i class="fa-solid fa-play"></i> Run Pipeline
+            </button>
           </div>
         </div>
-        <div class="showcase-info">
-          <span class="showcase-tag">Web Software</span>
-          <h3>Interactive Resume Creator</h3>
-          <p>Full-featured web application allowing users to generate customized, high-converting professional resumes
-            in real-time.</p>
-          <a href="https://sanketsahane56.github.io/resume-creator-/" target="_blank" class="showcase-link">
-            Explore Project <i class="fa-solid fa-chevron-right"></i>
+
+        <!-- Stage Stepper -->
+        <div class="pipeline-stepper" id="pipeline-stepper">
+          <div class="pipeline-progress-track">
+            <div class="pipeline-progress-fill" id="pipeline-progress-fill"></div>
+          </div>
+          <button type="button" class="pipeline-step active" data-stage="0" onclick="selectPipelineStage(0)">
+            <span class="step-num">01</span>
+            <span class="step-name">Ingest</span>
+          </button>
+          <button type="button" class="pipeline-step" data-stage="1" onclick="selectPipelineStage(1)">
+            <span class="step-num">02</span>
+            <span class="step-name">Clean</span>
+          </button>
+          <button type="button" class="pipeline-step" data-stage="2" onclick="selectPipelineStage(2)">
+            <span class="step-num">03</span>
+            <span class="step-name">Train</span>
+          </button>
+          <button type="button" class="pipeline-step" data-stage="3" onclick="selectPipelineStage(3)">
+            <span class="step-num">04</span>
+            <span class="step-name">Evaluate</span>
+          </button>
+          <button type="button" class="pipeline-step" data-stage="4" onclick="selectPipelineStage(4)">
+            <span class="step-num">05</span>
+            <span class="step-name">Deploy</span>
+          </button>
+        </div>
+
+        <!-- Stage Detail Panel -->
+        <div class="pipeline-stage-panel" id="pipeline-stage-panel">
+          <div class="stage-meta">
+            <div class="stage-title-row">
+              <span class="stage-badge" id="stage-badge">STAGE 01 / 05</span>
+              <span class="stage-latency" id="stage-latency"><i class="fa-solid fa-bolt"></i> 142 ms</span>
+            </div>
+            <h4 id="stage-title">Multi-Source Data Ingestion</h4>
+            <p id="stage-desc">Connecting structured SQL databases, REST APIs, and raw image/video streams into a unified, reproducible ingestion layer.</p>
+          </div>
+
+          <div class="stage-metrics" id="stage-metrics">
+            <div class="stage-metric-box">
+              <span class="m-label" id="m-label-0">Records</span>
+              <span class="m-value" id="m-val-0">128.4K</span>
+            </div>
+            <div class="stage-metric-box">
+              <span class="m-label" id="m-label-1">Schema</span>
+              <span class="m-value" id="m-val-1">Verified</span>
+            </div>
+            <div class="stage-metric-box">
+              <span class="m-label" id="m-label-2">Format</span>
+              <span class="m-value" id="m-val-2">Parquet</span>
+            </div>
+          </div>
+
+          <div class="stage-code-window">
+            <div class="code-win-bar">
+              <div class="code-dots">
+                <span class="c-dot r"></span><span class="c-dot y"></span><span class="c-dot g"></span>
+              </div>
+              <span class="code-filename" id="stage-filename">pipeline/ingest.py</span>
+              <span class="code-lang" id="stage-lang">PYTHON</span>
+            </div>
+            <pre class="code-win-body"><code id="stage-code"></code></pre>
+          </div>
+
+          <div class="stage-tools" id="stage-tools"></div>
+        </div>
+      </div>
+
+      <!-- Card 2: Interactive Live Neural Network Canvas -->
+      <div class="bento-card bento-neural" data-aos="fade-up" data-aos-delay="120">
+        <div class="bento-card-head compact">
+          <div>
+            <span class="bento-kicker"><i class="fa-solid fa-circle-nodes"></i> LIVE VISUALIZER</span>
+            <h3>Neural Forward Pass</h3>
+          </div>
+          <span class="neural-live-badge"><span class="p-dot"></span> ACTIVE</span>
+        </div>
+
+        <div class="neural-canvas-wrap" id="neural-canvas-wrap" title="Click to trigger a forward pass!">
+          <canvas id="neural-canvas"></canvas>
+          <div class="neural-canvas-hint"><i class="fa-solid fa-hand-pointer"></i> Click to fire signal</div>
+        </div>
+
+        <div class="neural-hud">
+          <div class="hud-item">
+            <span class="hud-label">Topology</span>
+            <span class="hud-val">3–5–4–2</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Inferences</span>
+            <span class="hud-val" id="neural-pass-count">001</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Activation</span>
+            <span class="hud-val">GELU</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Core Capability Precision Bars -->
+      <div class="bento-card bento-capabilities" data-aos="fade-up" data-aos-delay="180">
+        <div class="bento-card-head compact">
+          <div>
+            <span class="bento-kicker"><i class="fa-solid fa-sliders"></i> BENCHMARKS</span>
+            <h3>Core Mastery Matrix</h3>
+          </div>
+          <a href="project.html" class="bento-mini-link">Projects <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+
+        <div class="mastery-list">
+          <div class="mastery-row">
+            <div class="mastery-top">
+              <span><i class="fa-solid fa-brain"></i> Deep Learning &amp; PyTorch</span>
+              <span class="mastery-pct">92%</span>
+            </div>
+            <div class="mastery-bar"><div class="mastery-fill cyan" style="--target-w: 92%"></div></div>
+          </div>
+          <div class="mastery-row">
+            <div class="mastery-top">
+              <span><i class="fa-solid fa-eye"></i> Computer Vision / OpenCV</span>
+              <span class="mastery-pct">88%</span>
+            </div>
+            <div class="mastery-bar"><div class="mastery-fill purple" style="--target-w: 88%"></div></div>
+          </div>
+          <div class="mastery-row">
+            <div class="mastery-top">
+              <span><i class="fa-solid fa-database"></i> Data Analytics &amp; SQL</span>
+              <span class="mastery-pct">90%</span>
+            </div>
+            <div class="mastery-bar"><div class="mastery-fill green" style="--target-w: 90%"></div></div>
+          </div>
+          <div class="mastery-row">
+            <div class="mastery-top">
+              <span><i class="fa-solid fa-layer-group"></i> Full-Stack AI Web Apps</span>
+              <span class="mastery-pct">86%</span>
+            </div>
+            <div class="mastery-bar"><div class="mastery-fill amber" style="--target-w: 86%"></div></div>
+          </div>
+        </div>
+
+        <div class="bento-cap-footer">
+          <a href="project.html" class="bento-action-pill primary">
+            <i class="fa-solid fa-rocket"></i> Explore All Projects
+          </a>
+          <a href="suu.html" class="bento-action-pill ghost">
+            Skills <i class="fa-solid fa-chevron-right"></i>
           </a>
         </div>
       </div>
 
-      <!-- Project 2 -->
-      <div class="showcase-card" data-aos="fade-up" data-aos-delay="200">
-        <div class="showcase-img-box">
-          <img src="profileweb.png" alt="Personal Portfolio Web App">
-          <div class="showcase-overlay">
-            <a href="project.html" class="overlay-btn">
-              <i class="fa-solid fa-circle-info"></i> View Details
-            </a>
+      <!-- Card 4: Continuous Tech Stack Marquee -->
+      <div class="bento-card bento-stack-strip" data-aos="fade-up" data-aos-delay="220">
+        <div class="bento-card-head compact">
+          <div>
+            <span class="bento-kicker"><i class="fa-solid fa-microchip"></i> ARSENAL</span>
+            <h3>Tech Ecosystem in Daily Use</h3>
           </div>
+          <a href="techstack.html" class="bento-mini-link">Full Stack <i class="fa-solid fa-chevron-right"></i></a>
         </div>
-        <div class="showcase-info">
-          <span class="showcase-tag">AI Portfolio</span>
-          <h3>AI Engineer Interactive Portfolio</h3>
-          <p>Glassmorphic web platform featuring live AI terminal diagnostics, dynamic project management database, and
-            admin controls.</p>
-          <a href="project.html" class="showcase-link">
-            Explore Projects <i class="fa-solid fa-chevron-right"></i>
-          </a>
+
+        <div class="stack-marquee-mask">
+          <div class="stack-marquee-track">
+            <div class="stack-pill"><img src="python.png" alt="Python"> Python</div>
+            <div class="stack-pill"><img src="pytorch.png" alt="PyTorch"> PyTorch</div>
+            <div class="stack-pill"><img src="tensorflow.jpg" alt="TensorFlow"> TensorFlow</div>
+            <div class="stack-pill"><img src="opencv.png" alt="OpenCV"> OpenCV</div>
+            <div class="stack-pill"><img src="react.png" alt="React"> React.js</div>
+            <div class="stack-pill"><img src="Django.png" alt="Django"> Django</div>
+            <div class="stack-pill"><img src="mysql.png" alt="MySQL"> MySQL</div>
+            <div class="stack-pill"><img src="mongodb.png" alt="MongoDB"> MongoDB</div>
+            <div class="stack-pill"><img src="js.png" alt="JavaScript"> JavaScript</div>
+            <div class="stack-pill"><img src="git.png" alt="Git"> Git</div>
+            <div class="stack-pill"><img src="c++.png" alt="C++"> C++</div>
+            <div class="stack-pill"><img src="java.png" alt="Java"> Java</div>
+            <!-- Duplicate set for seamless infinite loop -->
+            <div class="stack-pill"><img src="python.png" alt="Python"> Python</div>
+            <div class="stack-pill"><img src="pytorch.png" alt="PyTorch"> PyTorch</div>
+            <div class="stack-pill"><img src="tensorflow.jpg" alt="TensorFlow"> TensorFlow</div>
+            <div class="stack-pill"><img src="opencv.png" alt="OpenCV"> OpenCV</div>
+            <div class="stack-pill"><img src="react.png" alt="React"> React.js</div>
+            <div class="stack-pill"><img src="Django.png" alt="Django"> Django</div>
+            <div class="stack-pill"><img src="mysql.png" alt="MySQL"> MySQL</div>
+            <div class="stack-pill"><img src="mongodb.png" alt="MongoDB"> MongoDB</div>
+            <div class="stack-pill"><img src="js.png" alt="JavaScript"> JavaScript</div>
+            <div class="stack-pill"><img src="git.png" alt="Git"> Git</div>
+            <div class="stack-pill"><img src="c++.png" alt="C++"> C++</div>
+            <div class="stack-pill"><img src="java.png" alt="Java"> Java</div>
+          </div>
         </div>
       </div>
 
-      <!-- Project 3 -->
-      <div class="showcase-card" data-aos="fade-up" data-aos-delay="300">
-        <div class="showcase-img-box">
-          <img src="data science.png" alt="AI Demos Suite" onerror="this.src='profileweb.png'">
-          <div class="showcase-overlay">
-            <a href="AIdemo.html" class="overlay-btn">
-              <i class="fa-solid fa-robot"></i> Launch AI Suite
-            </a>
-          </div>
+      <!-- Card 5: Build Philosophy -->
+      <div class="bento-card bento-philosophy" data-aos="fade-up" data-aos-delay="260">
+        <span class="bento-kicker"><i class="fa-solid fa-compass-drafting"></i> PHILOSOPHY</span>
+        <p class="philosophy-quote">“From raw tensors to <span class="gradient-text">real users</span>.”</p>
+        <div class="philosophy-pillars">
+          <span><i class="fa-solid fa-check"></i> Data-First Thinking</span>
+          <span><i class="fa-solid fa-check"></i> Measurable Accuracy</span>
+          <span><i class="fa-solid fa-check"></i> Clean, Shipped UI</span>
         </div>
-        <div class="showcase-info">
-          <span class="showcase-tag">Artificial Intelligence</span>
-          <h3>AI Playground & Demos Suite</h3>
-          <p>Interactive web environment showcasing conversational AI models, image processing pipelines, and smart
-            algorithm demos.</p>
-          <a href="AIdemo.html" class="showcase-link">
-            Try Demos <i class="fa-solid fa-chevron-right"></i>
-          </a>
+        <a href="about.html" class="bento-mini-link">Read My Story <i class="fa-solid fa-chevron-right"></i></a>
+      </div>
+
+      <!-- Card 6: Live IST Pune Availability Clock -->
+      <div class="bento-card bento-live-clock" data-aos="fade-up" data-aos-delay="300">
+        <div class="clock-status">
+          <span class="p-dot"></span> AVAILABLE FOR ROLES
         </div>
+        <div class="live-time-display" id="pune-live-time">--:--:--</div>
+        <div class="live-date-display" id="pune-live-date">Loading IST...</div>
+        <div class="clock-location">
+          <i class="fa-solid fa-location-dot"></i> Pune, Maharashtra · IST (UTC+5:30)
+        </div>
+        <a href="contact.html#hire" class="bento-action-pill primary full-w">
+          <i class="fa-solid fa-paper-plane"></i> Start a Conversation
+        </a>
       </div>
 
     </div>

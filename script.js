@@ -1044,6 +1044,431 @@ document.addEventListener("DOMContentLoaded", () => {
       loop: true
     });
   }
+
+  initAiBentoLab();
 });
+
+/* =========================================================
+   INTERACTIVE AI ENGINEERING BENTO LAB
+   ========================================================= */
+function initAiBentoLab() {
+  const lab = document.getElementById("ai-lab");
+  if (!lab) return;
+
+  // 1. Cursor Spotlight Glow on Bento Cards
+  lab.querySelectorAll(".bento-card").forEach(card => {
+    card.addEventListener("mousemove", e => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+      card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+    });
+  });
+
+  // 2. Interactive ML Pipeline Simulator
+  const stages = [
+    {
+      badge: "STAGE 01 / 05",
+      latency: "142 ms",
+      title: "Multi-Source Data Ingestion",
+      desc: "Connecting structured SQL databases, REST APIs, and raw image/video streams into a unified, reproducible ingestion layer.",
+      metrics: [
+        ["Records", "128.4K"],
+        ["Schema", "Verified"],
+        ["Format", "Parquet"]
+      ],
+      filename: "pipeline/ingest.py",
+      lang: "PYTHON",
+      code:
+`<span class="tk-kw">import</span> pandas <span class="tk-kw">as</span> pd
+<span class="tk-kw">from</span> sqlalchemy <span class="tk-kw">import</span> create_engine
+
+<span class="tk-cm"># Pull fresh records & validate schema</span>
+engine = <span class="tk-fn">create_engine</span>(<span class="tk-str">"postgresql://ai_prod"</span>)
+df = pd.<span class="tk-fn">read_sql</span>(<span class="tk-str">"SELECT * FROM telemetry"</span>, engine)
+df.<span class="tk-fn">to_parquet</span>(<span class="tk-str">"data/raw_snapshot.parquet"</span>)`,
+      tools: ["Python", "SQL", "REST APIs", "Pandas", "OpenCV"]
+    },
+    {
+      badge: "STAGE 02 / 05",
+      latency: "318 ms",
+      title: "Preprocessing & Feature Engineering",
+      desc: "Removing noise, normalizing distributions, augmenting image tensors, and engineering high-signal features for fast convergence.",
+      metrics: [
+        ["Null Values", "0.0%"],
+        ["Features", "42 Engineered"],
+        ["Split", "80 / 10 / 10"]
+      ],
+      filename: "pipeline/transform.py",
+      lang: "PYTHON",
+      code:
+`<span class="tk-kw">from</span> sklearn.preprocessing <span class="tk-kw">import</span> StandardScaler
+
+<span class="tk-cm"># Handle outliers & scale numerical matrix</span>
+X = df.<span class="tk-fn">dropna</span>().<span class="tk-fn">drop</span>(columns=[<span class="tk-str">"label"</span>])
+scaler = <span class="tk-fn">StandardScaler</span>()
+X_scaled = scaler.<span class="tk-fn">fit_transform</span>(X)
+<span class="tk-fn">print</span>(<span class="tk-str">f"Ready tensor shape: {X_scaled.shape}"</span>)`,
+      tools: ["NumPy", "Scikit-Learn", "Feature Scaling", "Augmentation"]
+    },
+    {
+      badge: "STAGE 03 / 05",
+      latency: "2.41 s",
+      title: "Deep Neural Model Training",
+      desc: "Training PyTorch / TensorFlow architectures with AdamW optimization, mixed precision, learning-rate scheduling, and early stopping.",
+      metrics: [
+        ["Epochs", "60 / 60"],
+        ["Final Loss", "0.024"],
+        ["Hardware", "CUDA GPU"]
+      ],
+      filename: "models/train.py",
+      lang: "PYTORCH",
+      code:
+`<span class="tk-kw">for</span> epoch <span class="tk-kw">in</span> <span class="tk-fn">range</span>(<span class="tk-num">60</span>):
+    optimizer.<span class="tk-fn">zero_grad</span>()
+    preds = <span class="tk-fn">model</span>(batch_x)
+    loss = <span class="tk-fn">criterion</span>(preds, batch_y)
+    loss.<span class="tk-fn">backward</span>()
+    optimizer.<span class="tk-fn">step</span>()`,
+      tools: ["PyTorch", "TensorFlow", "AdamW", "Transfer Learning"]
+    },
+    {
+      badge: "STAGE 04 / 05",
+      latency: "96 ms",
+      title: "Validation & Error Diagnostics",
+      desc: "Stress-testing generalization across unseen folds using precision, recall, F1-score, ROC-AUC, and confusion matrix inspection.",
+      metrics: [
+        ["Accuracy", "99.4%"],
+        ["F1-Score", "0.991"],
+        ["ROC-AUC", "0.996"]
+      ],
+      filename: "models/evaluate.py",
+      lang: "PYTHON",
+      code:
+`<span class="tk-kw">from</span> sklearn.metrics <span class="tk-kw">import</span> f1_score, accuracy_score
+
+<span class="tk-cm"># Benchmark unseen validation holdout</span>
+acc = <span class="tk-fn">accuracy_score</span>(y_test, y_pred)
+f1  = <span class="tk-fn">f1_score</span>(y_test, y_pred, average=<span class="tk-str">"weighted"</span>)
+<span class="tk-kw">assert</span> acc >= <span class="tk-num">0.98</span>, <span class="tk-str">"Threshold not met"</span>`,
+      tools: ["Cross-Validation", "Confusion Matrix", "ROC-AUC", "Weights"]
+    },
+    {
+      badge: "STAGE 05 / 05",
+      latency: "18 ms",
+      title: "API Serving & Interactive UI",
+      desc: "Wrapping exported weights behind fast REST inference endpoints and delivering real-time predictions through responsive web apps.",
+      metrics: [
+        ["P95 Latency", "18 ms"],
+        ["Uptime", "99.9%"],
+        ["Stack", "API + React"]
+      ],
+      filename: "api/serve.py",
+      lang: "FASTAPI",
+      code:
+`@app.<span class="tk-fn">post</span>(<span class="tk-str">"/v1/predict"</span>)
+<span class="tk-kw">async def</span> <span class="tk-fn">predict</span>(payload: InputSchema):
+    tensor = <span class="tk-fn">preprocess</span>(payload.data)
+    score = model.<span class="tk-fn">infer</span>(tensor)
+    <span class="tk-kw">return</span> {<span class="tk-str">"confidence"</span>: <span class="tk-fn">round</span>(score, <span class="tk-num">4</span>), <span class="tk-str">"ok"</span>: <span class="tk-kw">True</span>}`,
+      tools: ["Django / API", "React.js", "Git", "Production UI"]
+    }
+  ];
+
+  let activeStage = 0;
+  let pipelineTimer = null;
+
+  function renderStage(idx, instant = false) {
+    const s = stages[idx];
+    if (!s) return;
+    activeStage = idx;
+
+    const applyContent = () => {
+      const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+      setText("stage-badge", s.badge);
+      const latencyEl = document.getElementById("stage-latency");
+      if (latencyEl) latencyEl.innerHTML = `<i class="fa-solid fa-bolt"></i> ${s.latency}`;
+      setText("stage-title", s.title);
+      setText("stage-desc", s.desc);
+      s.metrics.forEach((m, i) => {
+        setText(`m-label-${i}`, m[0]);
+        setText(`m-val-${i}`, m[1]);
+      });
+      setText("stage-filename", s.filename);
+      setText("stage-lang", s.lang);
+      const codeEl = document.getElementById("stage-code");
+      if (codeEl) codeEl.innerHTML = s.code;
+      const toolsEl = document.getElementById("stage-tools");
+      if (toolsEl) {
+        toolsEl.innerHTML = s.tools.map(t => `<span class="stage-tool-chip">${t}</span>`).join("");
+      }
+    };
+
+    const panel = document.getElementById("pipeline-stage-panel");
+    if (panel) {
+      if (instant) {
+        applyContent();
+      } else {
+        panel.classList.add("is-switching");
+        setTimeout(() => {
+          applyContent();
+          panel.classList.remove("is-switching");
+        }, 110);
+      }
+    }
+
+    document.querySelectorAll(".pipeline-step").forEach((btn, i) => {
+      btn.classList.toggle("active", i === idx);
+      btn.classList.toggle("completed", i < idx);
+    });
+
+    const fill = document.getElementById("pipeline-progress-fill");
+    if (fill) {
+      fill.style.width = `${(idx / (stages.length - 1)) * 100}%`;
+    }
+  }
+
+  window.selectPipelineStage = function(idx) {
+    if (pipelineTimer) {
+      clearInterval(pipelineTimer);
+      pipelineTimer = null;
+      const runBtn = document.getElementById("pipeline-run-btn");
+      const statusPill = document.getElementById("pipeline-status");
+      if (runBtn) {
+        runBtn.disabled = false;
+        runBtn.innerHTML = '<i class="fa-solid fa-play"></i> Run Pipeline';
+      }
+      if (statusPill) {
+        statusPill.classList.remove("is-running");
+        statusPill.innerHTML = '<span class="p-dot"></span> READY';
+      }
+    }
+    renderStage(idx);
+    if (typeof window.__fireNeuralBurst === "function") window.__fireNeuralBurst();
+  };
+
+  window.runAiPipeline = function() {
+    if (pipelineTimer) return;
+    const runBtn = document.getElementById("pipeline-run-btn");
+    const statusPill = document.getElementById("pipeline-status");
+    let step = 0;
+
+    if (runBtn) {
+      runBtn.disabled = true;
+      runBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Running...';
+    }
+    if (statusPill) {
+      statusPill.classList.add("is-running");
+      statusPill.innerHTML = '<span class="p-dot"></span> RUNNING';
+    }
+
+    renderStage(0);
+    if (typeof window.__fireNeuralBurst === "function") window.__fireNeuralBurst();
+
+    pipelineTimer = setInterval(() => {
+      step++;
+      if (step >= stages.length) {
+        clearInterval(pipelineTimer);
+        pipelineTimer = null;
+        if (runBtn) {
+          runBtn.disabled = false;
+          runBtn.innerHTML = '<i class="fa-solid fa-rotate-right"></i> Replay';
+        }
+        if (statusPill) {
+          statusPill.classList.remove("is-running");
+          statusPill.innerHTML = '<span class="p-dot"></span> DEPLOYED';
+        }
+        return;
+      }
+      renderStage(step);
+      if (typeof window.__fireNeuralBurst === "function") window.__fireNeuralBurst();
+    }, 1150);
+  };
+
+  // Initial render (instant)
+  renderStage(0, true);
+
+  // 3. Interactive Neural Network Canvas
+  const canvas = document.getElementById("neural-canvas");
+  const wrap = document.getElementById("neural-canvas-wrap");
+  if (canvas && wrap) {
+    const ctx = canvas.getContext("2d");
+    const layerSizes = [3, 5, 4, 2];
+    let nodes = [];
+    let edges = [];
+    let pulses = [];
+    let passCount = 1;
+
+    function getThemePalette() {
+      const theme = document.documentElement.getAttribute("data-theme");
+      if (theme === "sunset") {
+        return { node: "#ff477e", alt: "#ff9f43", pulse: "#ffd166", edge: "rgba(255, 159, 67, 0.22)" };
+      }
+      if (theme === "light") {
+        return { node: "#38bdf8", alt: "#a78bfa", pulse: "#34d399", edge: "rgba(56, 189, 248, 0.24)" };
+      }
+      return { node: "#00f0ff", alt: "#8a2be2", pulse: "#00ff87", edge: "rgba(0, 240, 255, 0.2)" };
+    }
+
+    function buildNetwork() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = wrap.clientWidth || 380;
+      const h = wrap.clientHeight || 188;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      nodes = [];
+      edges = [];
+      const padX = 44;
+      const padY = 26;
+      const stepX = (w - padX * 2) / (layerSizes.length - 1);
+
+      layerSizes.forEach((count, lIdx) => {
+        const layerNodes = [];
+        const usableH = h - padY * 2;
+        const stepY = count > 1 ? usableH / (count - 1) : 0;
+        for (let i = 0; i < count; i++) {
+          layerNodes.push({
+            x: padX + lIdx * stepX,
+            y: count > 1 ? padY + i * stepY : h / 2,
+            layer: lIdx,
+            glow: 0
+          });
+        }
+        nodes.push(layerNodes);
+      });
+
+      for (let l = 0; l < nodes.length - 1; l++) {
+        nodes[l].forEach(a => {
+          nodes[l + 1].forEach(b => {
+            edges.push({ a, b, layer: l });
+          });
+        });
+      }
+    }
+
+    function fireBurst(incrementCounter = true) {
+      if (incrementCounter) {
+        passCount++;
+        const el = document.getElementById("neural-pass-count");
+        if (el) el.textContent = String(passCount).padStart(3, "0");
+      }
+      edges.forEach(e => {
+        if (Math.random() < 0.7) {
+          pulses.push({
+            edge: e,
+            t: 0,
+            speed: 0.018 + Math.random() * 0.014,
+            delay: e.layer * 18 + Math.random() * 8
+          });
+        }
+      });
+    }
+
+    window.__fireNeuralBurst = () => fireBurst(true);
+    wrap.addEventListener("click", () => fireBurst(true));
+
+    function draw() {
+      const pal = getThemePalette();
+      const w = wrap.clientWidth || 380;
+      const h = wrap.clientHeight || 188;
+      ctx.clearRect(0, 0, w, h);
+
+      // Edges
+      edges.forEach(e => {
+        ctx.beginPath();
+        ctx.moveTo(e.a.x, e.a.y);
+        ctx.lineTo(e.b.x, e.b.y);
+        ctx.strokeStyle = pal.edge;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      });
+
+      // Pulses
+      for (let i = pulses.length - 1; i >= 0; i--) {
+        const p = pulses[i];
+        if (p.delay > 0) {
+          p.delay--;
+          continue;
+        }
+        p.t += p.speed;
+        if (p.t >= 1) {
+          p.edge.b.glow = 1;
+          pulses.splice(i, 1);
+          continue;
+        }
+        const x = p.edge.a.x + (p.edge.b.x - p.edge.a.x) * p.t;
+        const y = p.edge.a.y + (p.edge.b.y - p.edge.a.y) * p.t;
+        ctx.beginPath();
+        ctx.arc(x, y, 2.8, 0, Math.PI * 2);
+        ctx.fillStyle = pal.pulse;
+        ctx.shadowColor = pal.pulse;
+        ctx.shadowBlur = 10;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+
+      // Nodes
+      nodes.forEach((layer, lIdx) => {
+        layer.forEach(n => {
+          n.glow = Math.max(0, n.glow - 0.03);
+          const color = lIdx === 0 || lIdx === layerSizes.length - 1 ? pal.node : pal.alt;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, 6 + n.glow * 3, 0, Math.PI * 2);
+          ctx.fillStyle = color;
+          ctx.shadowColor = color;
+          ctx.shadowBlur = 10 + n.glow * 14;
+          ctx.fill();
+          ctx.shadowBlur = 0;
+
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, 2.4, 0, Math.PI * 2);
+          ctx.fillStyle = "#ffffff";
+          ctx.fill();
+        });
+      });
+
+      requestAnimationFrame(draw);
+    }
+
+    buildNetwork();
+    fireBurst(false);
+    setInterval(() => fireBurst(false), 3200);
+    window.addEventListener("resize", buildNetwork);
+    requestAnimationFrame(draw);
+  }
+
+  // 4. Live Pune IST Clock
+  function updatePuneClock() {
+    const timeEl = document.getElementById("pune-live-time");
+    const dateEl = document.getElementById("pune-live-date");
+    if (!timeEl || !dateEl) return;
+    const now = new Date();
+    try {
+      timeEl.textContent = now.toLocaleTimeString("en-IN", {
+        timeZone: "Asia/Kolkata",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+      }).toUpperCase();
+      dateEl.textContent = now.toLocaleDateString("en-IN", {
+        timeZone: "Asia/Kolkata",
+        weekday: "long",
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      });
+    } catch {
+      timeEl.textContent = now.toLocaleTimeString();
+      dateEl.textContent = now.toDateString();
+    }
+  }
+  updatePuneClock();
+  setInterval(updatePuneClock, 1000);
+}
 
 
