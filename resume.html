@@ -48,11 +48,7 @@
       <span class="logo-badge">AI & Data Science</span>
     </div>
 
-    <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Light/Dark Theme">
-      <i class="fa-solid fa-moon"></i>
-    </button>
-
-    <div class="menu-toggle" id="menu-toggle-btn" onclick="toggleMobileMenu(event)">
+    <div class="menu-toggle">
       <i class="fa-solid fa-bars"></i>
     </div>
 
@@ -168,10 +164,9 @@
   <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
   <script>
     AOS.init({
-      duration: 800,
+      duration: 1000,
       once: true,
-      easing: 'ease-out-cubic',
-      disable: 'mobile'
+      easing: 'ease-out-cubic'
     });
   </script>
 </body>
