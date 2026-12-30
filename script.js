@@ -322,33 +322,70 @@ const PortfolioIDB = (() => {
 })();
 window.PortfolioIDB = PortfolioIDB;
 
-// Unified file upload helper: saves to server /uploads if backend running, else Data URL
+// Compress uploaded images in browser-only mode so certificates/projects stay crisp & save fast
+function compressImageDataUrl(dataUrl, maxWidth = 1400, quality = 0.82) {
+  return new Promise(resolve => {
+    if (!dataUrl || !dataUrl.startsWith("data:image/") || dataUrl.startsWith("data:image/svg")) {
+      return resolve(dataUrl);
+    }
+    const img = new Image();
+    img.onload = () => {
+      try {
+        let { width, height } = img;
+        if (width > maxWidth) {
+          height = Math.round((height * maxWidth) / width);
+          width = maxWidth;
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, width, height);
+        ctx.drawImage(img, 0, 0, width, height);
+        const compressed = canvas.toDataURL("image/jpeg", quality);
+        resolve(compressed.length < dataUrl.length ? compressed : dataUrl);
+      } catch {
+        resolve(dataUrl);
+      }
+    };
+    img.onerror = () => resolve(dataUrl);
+    img.src = dataUrl;
+  });
+}
+
+// Unified file upload helper: saves to server /uploads if backend running, else compressed Data URL
 async function uploadAssetToServer(file) {
   if (!file) return null;
-  const dataUrl = await new Promise((resolve, reject) => {
+  const isPdf = file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
+  const rawDataUrl = await new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = e => resolve(e.target.result);
     reader.onerror = reject;
     reader.readAsDataURL(file);
   });
 
-  try {
-    const res = await fetch("/api/upload", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ filename: file.name, dataUrl })
-    });
-    if (res.ok) {
-      const json = await res.json();
-      if (json && json.url) {
-        window.portfolioApiOnline = true;
-        return { url: json.url, mode: "server", name: file.name, isPdf: file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf") };
+  if (window.portfolioApiOnline) {
+    try {
+      const res = await fetch("/api/upload", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ filename: file.name, dataUrl: rawDataUrl })
+      });
+      if (res.ok) {
+        const json = await res.json();
+        if (json && json.url) {
+          return { url: json.url, mode: "server", name: file.name, isPdf };
+        }
       }
+    } catch (e) {
+      console.warn("Upload API unavailable, switching to local mode", e);
+      window.portfolioApiOnline = false;
     }
-  } catch (e) {
-    console.warn("Upload API unavailable, using local data URL", e);
   }
-  return { url: dataUrl, mode: "local", name: file.name, isPdf: file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf") };
+
+  const finalUrl = isPdf ? rawDataUrl : await compressImageDataUrl(rawDataUrl, 1400, 0.82);
+  return { url: finalUrl, mode: "local", name: file.name, isPdf };
 }
 window.uploadAssetToServer = uploadAssetToServer;
 
@@ -376,27 +413,31 @@ function getPortfolioProjects() {
 window.getPortfolioProjects = getPortfolioProjects;
 
 async function saveProjectToDB(proj) {
-  try {
-    const res = await fetch("/api/projects", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(proj)
-    });
-    if (res.ok) {
-      window.portfolioApiOnline = true;
-      await fetchPortfolioProjectsFromDB();
-      hydratePortfolioDOM();
-      return true;
+  if (window.portfolioApiOnline) {
+    try {
+      const res = await fetch("/api/projects", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(proj)
+      });
+      if (res.ok) {
+        await fetchPortfolioProjectsFromDB();
+        hydratePortfolioDOM();
+        return true;
+      }
+    } catch (e) {
+      console.warn("API unavailable, saving to browser DB", e);
+      window.portfolioApiOnline = false;
     }
-  } catch (e) {
-    console.warn("API unavailable, saving to localStorage", e);
   }
   let projects = getPortfolioProjects();
   const targetObj = proj.id
     ? { ...(projects.find(p => p.id == proj.id) || {}), ...proj }
     : { ...proj, id: Date.now() };
   projects = placeItemAtRank(projects, targetObj, proj.preference);
-  savePortfolioProjects(projects);
+  cachedProjects = projects;
+  await PortfolioIDB.set("portfolio_projects", projects);
+  hydratePortfolioDOM();
   return true;
 }
 window.saveProjectToDB = saveProjectToDB;
@@ -639,50 +680,56 @@ function getAdminCerts() {
 window.getAdminCerts = getAdminCerts;
 
 async function saveCertToDB(certObj) {
-  try {
-    const res = await fetch("/api/certs", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(certObj)
-    });
-    if (res.ok) {
-      await fetchPortfolioCertsFromDB();
-      hydratePortfolioDOM();
-      return true;
+  if (window.portfolioApiOnline) {
+    try {
+      const res = await fetch("/api/certs", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(certObj)
+      });
+      if (res.ok) {
+        await fetchPortfolioCertsFromDB();
+        hydratePortfolioDOM();
+        return true;
+      }
+    } catch (e) {
+      console.warn("API unavailable, saving cert to browser DB", e);
+      window.portfolioApiOnline = false;
     }
-  } catch (e) {
-    console.warn("API unavailable, saving cert to localStorage", e);
   }
   let certs = getAdminCerts();
   const targetObj = certObj.id
     ? { ...(certs.find(c => c.id == certObj.id) || {}), ...certObj }
     : { ...certObj, id: Date.now() };
   certs = placeItemAtRank(certs, targetObj, certObj.preference);
-  PortfolioIDB.set("portfolio_certs", certs);
   cachedCerts = certs;
+  await PortfolioIDB.set("portfolio_certs", certs);
   hydratePortfolioDOM();
   return true;
 }
 window.saveCertToDB = saveCertToDB;
 
 async function reorderCertsInDB(orderArray) {
-  try {
-    const res = await fetch("/api/certs/reorder", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ order: orderArray })
-    });
-    if (res.ok) {
-      await fetchPortfolioCertsFromDB();
-      hydratePortfolioDOM();
-      return true;
+  if (window.portfolioApiOnline) {
+    try {
+      const res = await fetch("/api/certs/reorder", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ order: orderArray })
+      });
+      if (res.ok) {
+        await fetchPortfolioCertsFromDB();
+        hydratePortfolioDOM();
+        return true;
+      }
+    } catch (e) {
+      console.warn("API unavailable, reordering certs in browser DB", e);
+      window.portfolioApiOnline = false;
     }
-  } catch (e) {
-    console.warn("API unavailable, reordering certs in browser DB", e);
   }
   const merged = applyLocalReorder(getAdminCerts(), orderArray);
-  PortfolioIDB.set("portfolio_certs", merged);
   cachedCerts = merged;
+  await PortfolioIDB.set("portfolio_certs", merged);
   hydratePortfolioDOM();
   return true;
 }
@@ -1190,7 +1237,7 @@ function renderCertsList() {
       const actionLabel = isPdf ? '<i class="fa-solid fa-file-arrow-down"></i> Open PDF' : '<i class="fa-solid fa-expand"></i> View High-Res';
 
       card.innerHTML = `
-        <div class="showcase-img-box" style="height: 200px; cursor: pointer;" onclick="typeof openCertModal !== 'undefined' ? openCertModal('${src}') : window.open('${src}', '_blank')">
+        <div class="showcase-img-box" style="height: 200px; cursor: pointer;">
           ${mediaHtml}
           <div class="showcase-overlay">
             <span class="overlay-btn">${actionLabel}</span>
@@ -1202,6 +1249,16 @@ function renderCertsList() {
           <p>${cert.desc}</p>
         </div>
       `;
+      const imgBox = card.querySelector('.showcase-img-box');
+      if (imgBox) {
+        imgBox.addEventListener('click', () => {
+          if (typeof openCertModal === 'function') {
+            openCertModal(src);
+          } else {
+            window.open(src, '_blank', 'noopener');
+          }
+        });
+      }
       container.appendChild(card);
     });
   });

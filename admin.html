@@ -1695,22 +1695,39 @@
 
     async function handleAddProject(e) {
       e.preventDefault();
-      const projId = document.getElementById('proj-id').value;
-      const prefVal = document.getElementById('proj-preference').value;
-      const finalImg = uploadedProjectUrl || document.getElementById('proj-img-url').value.trim() || 'profileweb.png';
-      const projObj = {
-        title: document.getElementById('proj-title').value.trim(),
-        tag: document.getElementById('proj-tag').value.trim() || 'AI & Data Science',
-        link: document.getElementById('proj-link').value.trim() || '#',
-        desc: document.getElementById('proj-desc').value.trim(),
-        img: finalImg,
-        preference: prefVal ? parseInt(prefVal) : undefined
-      };
-      if (projId) projObj.id = parseInt(projId) || projId;
-      await saveProjectToDB(projObj);
-      cancelProjectEdit();
-      loadAdminProjects();
-      showToast('✨ Project Saved & Ordered!');
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      const btnTextEl = document.getElementById('proj-submit-btn-text');
+      const prevText = btnTextEl ? btnTextEl.textContent : 'Save Project to Portfolio';
+      try {
+        const projId = document.getElementById('proj-id').value;
+        const prefVal = document.getElementById('proj-preference').value;
+        const finalImg = uploadedProjectUrl || document.getElementById('proj-img-url').value.trim() || 'profileweb.png';
+        const titleVal = document.getElementById('proj-title').value.trim();
+        if (submitBtn) submitBtn.disabled = true;
+        if (btnTextEl) btnTextEl.textContent = 'Saving...';
+
+        const projObj = {
+          title: titleVal,
+          tag: document.getElementById('proj-tag').value.trim() || 'AI & Data Science',
+          link: document.getElementById('proj-link').value.trim() || '#',
+          desc: document.getElementById('proj-desc').value.trim(),
+          img: finalImg,
+          preference: prefVal ? parseInt(prefVal) : undefined
+        };
+        if (projId) projObj.id = parseInt(projId) || projId;
+        await saveProjectToDB(projObj);
+        cancelProjectEdit();
+        loadAdminProjects();
+        showToast(`✨ "${titleVal}" Saved!`);
+        const listEl = document.getElementById('admin-projects-list');
+        if (listEl) listEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } catch (err) {
+        console.error('Failed to save project:', err);
+        alert('❌ Error saving project: ' + (err?.message || err));
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (btnTextEl && btnTextEl.textContent === 'Saving...') btnTextEl.textContent = prevText;
+      }
     }
 
     async function removeProject(projId) {
@@ -1850,26 +1867,49 @@
 
     async function handleAddCert(e) {
       e.preventDefault();
-      const cId = document.getElementById('cert-id').value;
-      const prefVal = document.getElementById('cert-preference').value;
-      const manualImg = document.getElementById('cert-img').value.trim();
-      const finalImg = uploadedCertUrl || manualImg;
-      if (!finalImg) {
-        alert('Please upload a certificate file (Image/PDF) or enter a filename/URL.');
-        return;
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      const btnTextEl = document.getElementById('cert-submit-btn-text');
+      const prevText = btnTextEl ? btnTextEl.textContent : 'Save Certification';
+      try {
+        const cId = document.getElementById('cert-id').value;
+        const prefVal = document.getElementById('cert-preference').value;
+        const manualImg = document.getElementById('cert-img').value.trim();
+        const finalImg = uploadedCertUrl || manualImg;
+        if (!finalImg) {
+          alert('Please upload a certificate file (Image/PDF) or enter a filename/URL.');
+          return;
+        }
+        const titleVal = document.getElementById('cert-title').value.trim();
+        const descVal = document.getElementById('cert-desc').value.trim();
+        if (!titleVal || !descVal) {
+          alert('Please enter both Certificate Title and Description.');
+          return;
+        }
+        if (submitBtn) submitBtn.disabled = true;
+        if (btnTextEl) btnTextEl.textContent = 'Saving...';
+
+        const certObj = {
+          title: titleVal,
+          tag: document.getElementById('cert-tag').value.trim() || 'Certification',
+          img: finalImg,
+          desc: descVal,
+          preference: prefVal ? parseInt(prefVal) : undefined
+        };
+        if (cId) certObj.id = parseInt(cId) || cId;
+
+        await saveCertToDB(certObj);
+        cancelCertEdit();
+        loadAdminCerts();
+        showToast(`📜 "${titleVal}" Saved!`);
+        const listEl = document.getElementById('admin-certs-list');
+        if (listEl) listEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } catch (err) {
+        console.error('Failed to save certification:', err);
+        alert('❌ Error saving certification: ' + (err?.message || err));
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (btnTextEl && btnTextEl.textContent === 'Saving...') btnTextEl.textContent = prevText;
       }
-      const certObj = {
-        title: document.getElementById('cert-title').value.trim(),
-        tag: document.getElementById('cert-tag').value.trim() || 'Certification',
-        img: finalImg,
-        desc: document.getElementById('cert-desc').value.trim(),
-        preference: prefVal ? parseInt(prefVal) : undefined
-      };
-      if (cId) certObj.id = parseInt(cId) || cId;
-      await saveCertToDB(certObj);
-      cancelCertEdit();
-      loadAdminCerts();
-      showToast('📜 Certification Saved!');
     }
 
     async function removeCert(id) {
