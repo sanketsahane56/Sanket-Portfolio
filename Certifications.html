@@ -105,7 +105,7 @@
 
   <!-- Certifications Grid Section -->
   <section style="padding-top: 20px; padding-bottom: 90px;">
-    <div class="showcase-grid" style="grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 2.2rem; max-width: 1300px; margin: 0 auto;">
+    <div id="certs-container" class="showcase-grid" style="grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 2.2rem; max-width: 1300px; margin: 0 auto;">
       
       <!-- Cert 1 -->
       <div class="showcase-card" data-aos="fade-up" data-aos-delay="100">
@@ -195,6 +195,12 @@
     });
 
     function openCertModal(src) {
+      if (!src) return;
+      const isPdf = src.toLowerCase().endsWith('.pdf') || src.startsWith('data:application/pdf');
+      if (isPdf) {
+        window.open(src, '_blank', 'noopener');
+        return;
+      }
       const modal = document.getElementById('cert-modal');
       const img = document.getElementById('cert-modal-img');
       if (modal && img) {

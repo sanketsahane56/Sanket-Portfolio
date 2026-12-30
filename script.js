@@ -56,21 +56,24 @@ const DEFAULT_PROJECTS = [
     title: "Data Science & ML Analytics Dashboard",
     desc: "End-to-end Machine Learning model analysis, dataset exploration, and data analytics dashboard.",
     link: "#",
-    img: "data science.png"
+    img: "data science.png",
+    preference: 1
   },
   {
     id: 2,
     title: "Interactive Resume Creator",
     desc: "Interactive Resume Creator Website for building custom professional resumes.",
     link: "https://sanketsahane56.github.io/resume-creator-/",
-    img: "resumeweb.png"
+    img: "resumeweb.png",
+    preference: 2
   },
   {
     id: 3,
     title: "AI & Data Science Portfolio",
     desc: "Fully animated, interactive personal portfolio webpage showcasing AI, ML, Data Science projects & admin suite.",
     link: "#",
-    img: "profileweb.png"
+    img: "profileweb.png",
+    preference: 3
   }
 ];
 
@@ -80,6 +83,14 @@ const DEFAULT_PROFILE = {
   location: "Pune, Maharashtra, India",
   expertise: "Data Science, AI/ML & Analytics",
   email: "sanketsahane56@gmail.com",
+  phone: "+91 9021650961",
+  github: "https://github.com/sanketsahane56",
+  instagram: "https://www.instagram.com/its_sanket.82/?hl=en",
+  whatsapp: "https://wa.me/qr/HM2KGGHGGLO3I1",
+  linkedin: "https://linkedin.com",
+  bio: "Software & AI Engineer passionate about building deep learning models, computer vision pipelines, and modern web applications.",
+  resume_url: "sanketr.pdf",
+  profile_img: "sanket1.png",
   badges: [
     "AI & Data Science Student",
     "Data Analytics Specialist",
@@ -89,15 +100,189 @@ const DEFAULT_PROFILE = {
   ]
 };
 
+const DEFAULT_CERTS = [
+  {
+    id: 1,
+    title: "SQL For Data Analytics",
+    desc: "Comprehensive hands-on training with complex database queries, data manipulation, and analytics projects.",
+    img: "SQL.jpg",
+    tag: "Database Analytics",
+    preference: 1
+  },
+  {
+    id: 2,
+    title: "SQL for Data Science Specialization",
+    desc: "Advanced SQL data extraction, statistical aggregation, and relational database modeling for data science pipelines.",
+    img: "data science.png",
+    tag: "Data Science",
+    preference: 2
+  },
+  {
+    id: 3,
+    title: "Generative AI Fundamentals",
+    desc: "Certification covering Large Language Models (LLMs), prompt engineering strategies, and generative neural architectures.",
+    img: "GI.png",
+    tag: "Generative AI",
+    preference: 3
+  }
+];
+
+const DEFAULT_SKILLS = [
+  {
+    id: 1,
+    name: "Data Science & Analytics",
+    category: "Data Science",
+    level: 90,
+    icon: "fa-solid fa-chart-line",
+    tags: ["Python (Pandas, NumPy)", "SQL Databases", "Data Visualization", "Statistical Modeling", "Feature Engineering"],
+    preference: 1
+  },
+  {
+    id: 2,
+    name: "AI & Machine Learning",
+    category: "Artificial Intelligence",
+    level: 95,
+    icon: "fa-solid fa-brain",
+    tags: ["PyTorch", "TensorFlow", "OpenCV", "Scikit-Learn", "Neural Networks"],
+    preference: 2
+  },
+  {
+    id: 3,
+    name: "Programming Languages",
+    category: "Programming",
+    level: 88,
+    icon: "fa-solid fa-code",
+    tags: ["Python", "C / C++", "Java", "JavaScript (ES6+)"],
+    preference: 3
+  },
+  {
+    id: 4,
+    name: "Web & Frontend Architecture",
+    category: "Web Engineering",
+    level: 85,
+    icon: "fa-solid fa-layer-group",
+    tags: ["React.js", "HTML5 / CSS3", "Django", "REST APIs"],
+    preference: 4
+  },
+  {
+    id: 5,
+    name: "Databases & Development Tools",
+    category: "Databases & Tools",
+    level: 87,
+    icon: "fa-solid fa-database",
+    tags: ["MySQL / SQL", "Git & GitHub", "VS Code", "Vercel / Cloud"],
+    preference: 5
+  }
+];
+
+const DEFAULT_MENU = [
+  { id: 1, label: "Home", href: "index.html", icon: "fa-solid fa-house", visible: 1, is_admin: 0, preference: 1 },
+  { id: 2, label: "About", href: "about.html", icon: "fa-solid fa-user", visible: 1, is_admin: 0, preference: 2 },
+  { id: 3, label: "Skills", href: "suu.html", icon: "fa-solid fa-code", visible: 1, is_admin: 0, preference: 3 },
+  { id: 4, label: "Projects", href: "project.html", icon: "fa-solid fa-diagram-project", visible: 1, is_admin: 0, preference: 4 },
+  { id: 5, label: "Techstack", href: "techstack.html", icon: "fa-solid fa-layer-group", visible: 1, is_admin: 0, preference: 5 },
+  { id: 6, label: "Certifications", href: "Certifications.html", icon: "fa-solid fa-certificate", visible: 1, is_admin: 0, preference: 6 },
+  { id: 7, label: "Resume", href: "resume.html", icon: "fa-solid fa-file-pdf", visible: 1, is_admin: 0, preference: 7 },
+  { id: 8, label: "Contact", href: "contact.html", icon: "fa-solid fa-paper-plane", visible: 1, is_admin: 0, preference: 8 },
+  { id: 9, label: "Admin", href: "#", icon: "fa-solid fa-lock", visible: 1, is_admin: 1, preference: 9 }
+];
+
+const DEFAULT_SITE_SETTINGS = {
+  logo_badge: "AI & Data Science",
+  hero_status: "AI & Data Science Student | Open for Roles",
+  hero_description: "Passionate AI & Data Science Student specializing in Machine Learning, Data Analytics, Computer Engineering, and Intelligent Data Pipelines. Turning complex data into actionable insights and smart applications.",
+  typed_roles: [
+    "Artificial Intelligence Engineer",
+    "Machine Learning & DL Specialist",
+    "Computer Engineer",
+    "Full-Stack Software Developer"
+  ],
+  stat1_num: "AI & ML",
+  stat1_label: "Core Specialization",
+  stat2_num: "99.4%",
+  stat2_label: "Model Accuracy",
+  stat3_num: "15+",
+  stat3_label: "Systems Built",
+  connect_heading: "Let's Build Intelligent Systems Together 🚀",
+  connect_desc: "Interested in collaborating on AI engineering projects, software development, or research opportunities? Reach out anytime!",
+  footer_tagline: "Artificial Intelligence & Software Engineer",
+  footer_copy: "© 2026 Sanket Sahane. Designed for AI & Software Innovation."
+};
 
 // Cache variables for immediate rendering
 let cachedProjects = DEFAULT_PROJECTS;
 let cachedProfile = DEFAULT_PROFILE;
+let cachedSkills = DEFAULT_SKILLS;
+let cachedCerts = DEFAULT_CERTS;
+let cachedMenu = DEFAULT_MENU;
+let cachedSiteSettings = { ...DEFAULT_SITE_SETTINGS };
+window.portfolioApiOnline = false;
+
+// Helper to merge reorder payload [{id, preference}] cleanly into full objects
+function applyLocalReorder(fullList, orderArray) {
+  const prefMap = new Map();
+  orderArray.forEach((item, idx) => {
+    if (item && typeof item === "object") {
+      prefMap.set(String(item.id), item.preference || idx + 1);
+    } else {
+      prefMap.set(String(item), idx + 1);
+    }
+  });
+  return fullList
+    .map((item, idx) => ({
+      ...item,
+      preference: prefMap.has(String(item.id)) ? prefMap.get(String(item.id)) : (item.preference || idx + 1)
+    }))
+    .sort((a, b) => (a.preference || 0) - (b.preference || 0))
+    .map((item, idx) => ({ ...item, preference: idx + 1 }));
+}
+
+// Helper to insert/move an item to an exact 1..N preference rank locally
+function placeItemAtRank(fullList, itemObj, requestedRank) {
+  const others = fullList
+    .filter(x => String(x.id) !== String(itemObj.id))
+    .sort((a, b) => (a.preference || 0) - (b.preference || 0));
+  const rank = requestedRank && requestedRank > 0 ? parseInt(requestedRank) : others.length + 1;
+  const idx = Math.min(Math.max(0, rank - 1), others.length);
+  others.splice(idx, 0, itemObj);
+  return others.map((x, i) => ({ ...x, preference: i + 1 }));
+}
+
+// Unified file upload helper: saves to server /uploads if backend running, else Data URL
+async function uploadAssetToServer(file) {
+  if (!file) return null;
+  const dataUrl = await new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = e => resolve(e.target.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+
+  try {
+    const res = await fetch("/api/upload", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ filename: file.name, dataUrl })
+    });
+    if (res.ok) {
+      const json = await res.json();
+      if (json && json.url) {
+        window.portfolioApiOnline = true;
+        return { url: json.url, mode: "server", name: file.name, isPdf: file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf") };
+      }
+    }
+  } catch (e) {
+    console.warn("Upload API unavailable, using local data URL", e);
+  }
+  return { url: dataUrl, mode: "local", name: file.name, isPdf: file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf") };
+}
+window.uploadAssetToServer = uploadAssetToServer;
 
 async function fetchPortfolioProjectsFromDB() {
   try {
     const res = await fetch("/api/projects");
     if (res.ok) {
+      window.portfolioApiOnline = true;
       cachedProjects = await res.json();
       localStorage.setItem("portfolio_projects", JSON.stringify(cachedProjects));
       return cachedProjects;
@@ -109,8 +294,14 @@ async function fetchPortfolioProjectsFromDB() {
   cachedProjects = data ? JSON.parse(data) : DEFAULT_PROJECTS;
   return cachedProjects;
 }
+window.fetchPortfolioProjectsFromDB = fetchPortfolioProjectsFromDB;
 
-async function addProjectToDB(proj) {
+function getPortfolioProjects() {
+  return cachedProjects.slice().sort((a, b) => (a.preference || 0) - (b.preference || 0));
+}
+window.getPortfolioProjects = getPortfolioProjects;
+
+async function saveProjectToDB(proj) {
   try {
     const res = await fetch("/api/projects", {
       method: "POST",
@@ -118,6 +309,7 @@ async function addProjectToDB(proj) {
       body: JSON.stringify(proj)
     });
     if (res.ok) {
+      window.portfolioApiOnline = true;
       await fetchPortfolioProjectsFromDB();
       hydratePortfolioDOM();
       return true;
@@ -125,12 +317,38 @@ async function addProjectToDB(proj) {
   } catch (e) {
     console.warn("API unavailable, saving to localStorage", e);
   }
-  // LocalStorage fallback
-  const projects = getPortfolioProjects();
-  projects.push({ ...proj, id: Date.now() });
+  let projects = getPortfolioProjects();
+  const targetObj = proj.id
+    ? { ...(projects.find(p => p.id == proj.id) || {}), ...proj }
+    : { ...proj, id: Date.now() };
+  projects = placeItemAtRank(projects, targetObj, proj.preference);
   savePortfolioProjects(projects);
   return true;
 }
+window.saveProjectToDB = saveProjectToDB;
+window.addProjectToDB = saveProjectToDB;
+
+async function reorderProjectsInDB(orderArray) {
+  try {
+    const res = await fetch("/api/projects/reorder", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ order: orderArray })
+    });
+    if (res.ok) {
+      window.portfolioApiOnline = true;
+      await fetchPortfolioProjectsFromDB();
+      hydratePortfolioDOM();
+      return true;
+    }
+  } catch (e) {
+    console.warn("API unavailable, reordering projects in localStorage", e);
+  }
+  const merged = applyLocalReorder(getPortfolioProjects(), orderArray);
+  savePortfolioProjects(merged);
+  return true;
+}
+window.reorderProjectsInDB = reorderProjectsInDB;
 
 async function deleteProjectFromDB(id) {
   try {
@@ -143,10 +361,149 @@ async function deleteProjectFromDB(id) {
   } catch (e) {
     console.warn("API unavailable, deleting from localStorage", e);
   }
-  const projects = getPortfolioProjects().filter(p => p.id != id);
+  const projects = getPortfolioProjects().filter(p => p.id != id).map((p, i) => ({ ...p, preference: i + 1 }));
   savePortfolioProjects(projects);
   return true;
 }
+window.deleteProjectFromDB = deleteProjectFromDB;
+
+// MENU CRUD & HYDRATION
+async function fetchPortfolioMenuFromDB() {
+  try {
+    const res = await fetch("/api/menu");
+    if (res.ok) {
+      window.portfolioApiOnline = true;
+      cachedMenu = await res.json();
+      localStorage.setItem("portfolio_menu", JSON.stringify(cachedMenu));
+      return cachedMenu;
+    }
+  } catch (e) {
+    console.warn("Menu API unavailable, falling back to localStorage", e);
+  }
+  const data = localStorage.getItem("portfolio_menu");
+  cachedMenu = data ? JSON.parse(data) : DEFAULT_MENU;
+  return cachedMenu;
+}
+window.fetchPortfolioMenuFromDB = fetchPortfolioMenuFromDB;
+
+function getPortfolioMenu() {
+  return cachedMenu.slice().sort((a, b) => (a.preference || 0) - (b.preference || 0));
+}
+window.getPortfolioMenu = getPortfolioMenu;
+
+async function saveMenuToDB(itemObj) {
+  try {
+    const res = await fetch("/api/menu", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(itemObj)
+    });
+    if (res.ok) {
+      await fetchPortfolioMenuFromDB();
+      hydratePortfolioDOM();
+      return true;
+    }
+  } catch (e) {
+    console.warn("Menu API unavailable, saving locally", e);
+  }
+  let items = getPortfolioMenu();
+  const targetObj = itemObj.id
+    ? { ...(items.find(m => m.id == itemObj.id) || {}), ...itemObj }
+    : { ...itemObj, id: Date.now() };
+  items = placeItemAtRank(items, targetObj, itemObj.preference);
+  cachedMenu = items;
+  localStorage.setItem("portfolio_menu", JSON.stringify(items));
+  hydratePortfolioDOM();
+  return true;
+}
+window.saveMenuToDB = saveMenuToDB;
+
+async function reorderMenuInDB(orderArray) {
+  try {
+    const res = await fetch("/api/menu/reorder", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ order: orderArray })
+    });
+    if (res.ok) {
+      await fetchPortfolioMenuFromDB();
+      hydratePortfolioDOM();
+      return true;
+    }
+  } catch (e) {
+    console.warn("Menu API unavailable, reordering locally", e);
+  }
+  cachedMenu = applyLocalReorder(getPortfolioMenu(), orderArray);
+  localStorage.setItem("portfolio_menu", JSON.stringify(cachedMenu));
+  hydratePortfolioDOM();
+  return true;
+}
+window.reorderMenuInDB = reorderMenuInDB;
+
+async function deleteMenuFromDB(id) {
+  try {
+    const res = await fetch(`/api/menu?id=${id}`, { method: "DELETE" });
+    if (res.ok) {
+      await fetchPortfolioMenuFromDB();
+      hydratePortfolioDOM();
+      return true;
+    }
+  } catch (e) {
+    console.warn("Menu API unavailable, deleting locally", e);
+  }
+  cachedMenu = getPortfolioMenu().filter(m => m.id != id).map((m, i) => ({ ...m, preference: i + 1 }));
+  localStorage.setItem("portfolio_menu", JSON.stringify(cachedMenu));
+  hydratePortfolioDOM();
+  return true;
+}
+window.deleteMenuFromDB = deleteMenuFromDB;
+
+// SITE SETTINGS CRUD
+async function fetchSiteSettingsFromDB() {
+  try {
+    const res = await fetch("/api/settings");
+    if (res.ok) {
+      window.portfolioApiOnline = true;
+      cachedSiteSettings = { ...DEFAULT_SITE_SETTINGS, ...(await res.json()) };
+      localStorage.setItem("portfolio_site_settings", JSON.stringify(cachedSiteSettings));
+      return cachedSiteSettings;
+    }
+  } catch (e) {
+    console.warn("Settings API unavailable, falling back to localStorage", e);
+  }
+  const data = localStorage.getItem("portfolio_site_settings");
+  cachedSiteSettings = data ? { ...DEFAULT_SITE_SETTINGS, ...JSON.parse(data) } : { ...DEFAULT_SITE_SETTINGS };
+  return cachedSiteSettings;
+}
+window.fetchSiteSettingsFromDB = fetchSiteSettingsFromDB;
+
+function getSiteSettings() {
+  return cachedSiteSettings || { ...DEFAULT_SITE_SETTINGS };
+}
+window.getSiteSettings = getSiteSettings;
+
+async function saveSiteSettingsToDB(settingsObj) {
+  const merged = { ...DEFAULT_SITE_SETTINGS, ...cachedSiteSettings, ...settingsObj };
+  try {
+    const res = await fetch("/api/settings", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(merged)
+    });
+    if (res.ok) {
+      await fetchSiteSettingsFromDB();
+      hydratePortfolioDOM();
+      return true;
+    }
+  } catch (e) {
+    console.warn("Settings API unavailable, saving locally", e);
+  }
+  cachedSiteSettings = merged;
+  localStorage.setItem("portfolio_site_settings", JSON.stringify(merged));
+  hydratePortfolioDOM();
+  return true;
+}
+window.saveSiteSettingsToDB = saveSiteSettingsToDB;
 
 async function fetchPortfolioProfileFromDB() {
   try {
@@ -163,6 +520,7 @@ async function fetchPortfolioProfileFromDB() {
   cachedProfile = data ? JSON.parse(data) : DEFAULT_PROFILE;
   return cachedProfile;
 }
+window.fetchPortfolioProfileFromDB = fetchPortfolioProfileFromDB;
 
 async function saveProfileToDB(prof) {
   try {
@@ -182,13 +540,111 @@ async function saveProfileToDB(prof) {
   savePortfolioProfile(prof);
   return true;
 }
+window.saveProfileToDB = saveProfileToDB;
+
+async function fetchPortfolioCertsFromDB() {
+  try {
+    const res = await fetch("/api/certs");
+    if (res.ok) {
+      cachedCerts = await res.json();
+      localStorage.setItem("portfolio_certs", JSON.stringify(cachedCerts));
+      return cachedCerts;
+    }
+  } catch (e) {
+    console.warn("API unavailable, fetching certs from localStorage", e);
+  }
+  const data = localStorage.getItem("portfolio_certs");
+  cachedCerts = data ? JSON.parse(data) : DEFAULT_CERTS;
+  return cachedCerts;
+}
+window.fetchPortfolioCertsFromDB = fetchPortfolioCertsFromDB;
+
+function getAdminCerts() {
+  return cachedCerts.slice().sort((a, b) => (a.preference || 0) - (b.preference || 0));
+}
+window.getAdminCerts = getAdminCerts;
+
+async function saveCertToDB(certObj) {
+  try {
+    const res = await fetch("/api/certs", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(certObj)
+    });
+    if (res.ok) {
+      await fetchPortfolioCertsFromDB();
+      hydratePortfolioDOM();
+      return true;
+    }
+  } catch (e) {
+    console.warn("API unavailable, saving cert to localStorage", e);
+  }
+  let certs = getAdminCerts();
+  const targetObj = certObj.id
+    ? { ...(certs.find(c => c.id == certObj.id) || {}), ...certObj }
+    : { ...certObj, id: Date.now() };
+  certs = placeItemAtRank(certs, targetObj, certObj.preference);
+  localStorage.setItem("portfolio_certs", JSON.stringify(certs));
+  cachedCerts = certs;
+  hydratePortfolioDOM();
+  return true;
+}
+window.saveCertToDB = saveCertToDB;
+
+async function reorderCertsInDB(orderArray) {
+  try {
+    const res = await fetch("/api/certs/reorder", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ order: orderArray })
+    });
+    if (res.ok) {
+      await fetchPortfolioCertsFromDB();
+      hydratePortfolioDOM();
+      return true;
+    }
+  } catch (e) {
+    console.warn("API unavailable, reordering certs in localStorage", e);
+  }
+  const merged = applyLocalReorder(getAdminCerts(), orderArray);
+  localStorage.setItem("portfolio_certs", JSON.stringify(merged));
+  cachedCerts = merged;
+  hydratePortfolioDOM();
+  return true;
+}
+window.reorderCertsInDB = reorderCertsInDB;
+
+async function deleteCertFromDB(id) {
+  try {
+    const res = await fetch(`/api/certs?id=${id}`, { method: "DELETE" });
+    if (res.ok) {
+      await fetchPortfolioCertsFromDB();
+      hydratePortfolioDOM();
+      return true;
+    }
+  } catch (e) {
+    console.warn("API unavailable, deleting cert from localStorage", e);
+  }
+  const certs = getAdminCerts().filter(c => c.id != id).map((c, i) => ({ ...c, preference: i + 1 }));
+  localStorage.setItem("portfolio_certs", JSON.stringify(certs));
+  cachedCerts = certs;
+  hydratePortfolioDOM();
+  return true;
+}
+window.deleteCertFromDB = deleteCertFromDB;
 
 async function resetDBToDefaults() {
   try {
     const res = await fetch("/api/reset", { method: "POST" });
     if (res.ok) {
-      await fetchPortfolioProjectsFromDB();
-      await fetchPortfolioProfileFromDB();
+      await Promise.all([
+        fetchPortfolioProjectsFromDB(),
+        fetchPortfolioProfileFromDB(),
+        fetchPortfolioSkillsFromDB(),
+        fetchPortfolioCertsFromDB(),
+        fetchPortfolioMenuFromDB(),
+        fetchSiteSettingsFromDB()
+      ]);
       hydratePortfolioDOM();
       return true;
     }
@@ -198,9 +654,96 @@ async function resetDBToDefaults() {
   resetPortfolioDefaults();
   return true;
 }
+window.resetDBToDefaults = resetDBToDefaults;
 
-function getPortfolioProjects() {
-  return cachedProjects;
+async function fetchPortfolioSkillsFromDB() {
+  try {
+    const res = await fetch("/api/skills");
+    if (res.ok) {
+      cachedSkills = await res.json();
+      localStorage.setItem("portfolio_skills", JSON.stringify(cachedSkills));
+      return cachedSkills;
+    }
+  } catch (e) {
+    console.warn("API unavailable, falling back to localStorage", e);
+  }
+  const data = localStorage.getItem("portfolio_skills");
+  cachedSkills = data ? JSON.parse(data) : DEFAULT_SKILLS;
+  return cachedSkills;
+}
+window.fetchPortfolioSkillsFromDB = fetchPortfolioSkillsFromDB;
+
+function getPortfolioSkills() {
+  return cachedSkills.slice().sort((a, b) => (a.preference || 0) - (b.preference || 0));
+}
+window.getPortfolioSkills = getPortfolioSkills;
+
+async function saveSkillToDB(skillObj) {
+  try {
+    const res = await fetch("/api/skills", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(skillObj)
+    });
+    if (res.ok) {
+      await fetchPortfolioSkillsFromDB();
+      hydratePortfolioDOM();
+      return true;
+    }
+  } catch (e) {
+    console.warn("API unavailable, saving skill to localStorage", e);
+  }
+  let skills = getPortfolioSkills();
+  const targetObj = skillObj.id
+    ? { ...(skills.find(s => s.id == skillObj.id) || {}), ...skillObj }
+    : { ...skillObj, id: Date.now() };
+  skills = placeItemAtRank(skills, targetObj, skillObj.preference);
+  savePortfolioSkills(skills);
+  return true;
+}
+window.saveSkillToDB = saveSkillToDB;
+
+async function reorderSkillsInDB(orderArray) {
+  try {
+    const res = await fetch("/api/skills/reorder", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ order: orderArray })
+    });
+    if (res.ok) {
+      await fetchPortfolioSkillsFromDB();
+      hydratePortfolioDOM();
+      return true;
+    }
+  } catch (e) {
+    console.warn("API unavailable, reordering in localStorage", e);
+  }
+  savePortfolioSkills(applyLocalReorder(getPortfolioSkills(), orderArray));
+  return true;
+}
+window.reorderSkillsInDB = reorderSkillsInDB;
+
+async function deleteSkillFromDB(id) {
+  try {
+    const res = await fetch(`/api/skills?id=${id}`, { method: "DELETE" });
+    if (res.ok) {
+      await fetchPortfolioSkillsFromDB();
+      hydratePortfolioDOM();
+      return true;
+    }
+  } catch (e) {
+    console.warn("API unavailable, deleting skill from localStorage", e);
+  }
+  const skills = getPortfolioSkills().filter(s => s.id != id).map((s, i) => ({ ...s, preference: i + 1 }));
+  savePortfolioSkills(skills);
+  return true;
+}
+window.deleteSkillFromDB = deleteSkillFromDB;
+
+function savePortfolioSkills(skills) {
+  cachedSkills = skills;
+  localStorage.setItem("portfolio_skills", JSON.stringify(skills));
+  hydratePortfolioDOM();
 }
 
 function savePortfolioProjects(projects) {
@@ -212,6 +755,7 @@ function savePortfolioProjects(projects) {
 function getPortfolioProfile() {
   return cachedProfile;
 }
+window.getPortfolioProfile = getPortfolioProfile;
 
 function savePortfolioProfile(profile) {
   cachedProfile = profile;
@@ -222,10 +766,104 @@ function savePortfolioProfile(profile) {
 function resetPortfolioDefaults() {
   cachedProjects = DEFAULT_PROJECTS;
   cachedProfile = DEFAULT_PROFILE;
+  cachedSkills = DEFAULT_SKILLS;
+  cachedCerts = DEFAULT_CERTS;
+  cachedMenu = DEFAULT_MENU;
+  cachedSiteSettings = { ...DEFAULT_SITE_SETTINGS };
   localStorage.setItem("portfolio_projects", JSON.stringify(DEFAULT_PROJECTS));
   localStorage.setItem("portfolio_profile", JSON.stringify(DEFAULT_PROFILE));
+  localStorage.setItem("portfolio_skills", JSON.stringify(DEFAULT_SKILLS));
+  localStorage.setItem("portfolio_certs", JSON.stringify(DEFAULT_CERTS));
+  localStorage.setItem("portfolio_menu", JSON.stringify(DEFAULT_MENU));
+  localStorage.setItem("portfolio_site_settings", JSON.stringify(DEFAULT_SITE_SETTINGS));
   hydratePortfolioDOM();
 }
+
+// Dynamic Navbar Menu Hydration across all pages
+function hydrateMenuDOM() {
+  const navLists = document.querySelectorAll('.navbar-expensive .nav-links');
+  if (!navLists.length) return;
+
+  const menuItems = getPortfolioMenu().filter(item => Number(item.visible) !== 0);
+  const currentPage = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+
+  navLists.forEach(ul => {
+    ul.innerHTML = menuItems.map(item => {
+      const iconHtml = item.icon ? `<i class="${item.icon}"></i> ` : '';
+      if (Number(item.is_admin) === 1) {
+        return `<li class="admin-nav-item"><a href="#" onclick="openAdminModal(); return false;" class="admin-nav-btn">${iconHtml}${item.label}</a></li>`;
+      }
+      const hrefVal = item.href || '#';
+      const targetAttr = /^https?:\/\//i.test(hrefVal) ? ' target="_blank" rel="noopener"' : '';
+      const cleanHref = hrefVal.split('#')[0].split('?')[0].toLowerCase();
+      const isActive = cleanHref === currentPage || (currentPage === '' && cleanHref === 'index.html');
+      return `<li><a href="${hrefVal}"${targetAttr}${isActive ? ' class="active"' : ''}>${iconHtml}${item.label}</a></li>`;
+    }).join('');
+  });
+}
+window.hydrateMenuDOM = hydrateMenuDOM;
+
+// Dynamic Site Branding, Hero, Connect & Footer Hydration
+let activeTypedInstance = null;
+function hydrateSiteSettingsDOM() {
+  const s = getSiteSettings();
+
+  if (s.logo_badge) {
+    document.querySelectorAll('.logo-badge').forEach(el => { el.textContent = s.logo_badge; });
+  }
+  if (s.hero_status) {
+    document.querySelectorAll('.hero-status-badge .status-text').forEach(el => { el.textContent = s.hero_status; });
+  }
+  if (s.hero_description) {
+    document.querySelectorAll('.hero-description').forEach(el => { el.textContent = s.hero_description; });
+  }
+  const statCards = document.querySelectorAll('.hero-stats .stat-card');
+  if (statCards.length >= 3) {
+    const pairs = [
+      [s.stat1_num, s.stat1_label],
+      [s.stat2_num, s.stat2_label],
+      [s.stat3_num, s.stat3_label]
+    ];
+    pairs.forEach(([num, lbl], i) => {
+      const nEl = statCards[i].querySelector('.stat-num');
+      const lEl = statCards[i].querySelector('.stat-label');
+      if (nEl && num) nEl.textContent = num;
+      if (lEl && lbl) lEl.textContent = lbl;
+    });
+  }
+  if (s.connect_heading) {
+    document.querySelectorAll('.connect-header h2').forEach(el => { el.textContent = s.connect_heading; });
+  }
+  if (s.connect_desc) {
+    document.querySelectorAll('.connect-header p').forEach(el => { el.textContent = s.connect_desc; });
+  }
+  if (s.footer_tagline) {
+    document.querySelectorAll('.footer-brand p').forEach(el => { el.textContent = s.footer_tagline; });
+  }
+  if (s.footer_copy) {
+    document.querySelectorAll('.footer-copy p').forEach(el => { el.textContent = s.footer_copy; });
+  }
+
+  // Update Typed.js roles if available on page
+  const typedTarget = document.getElementById('typed-headline');
+  if (typedTarget && typeof Typed !== 'undefined' && Array.isArray(s.typed_roles) && s.typed_roles.length > 0) {
+    const rolesKey = s.typed_roles.join('||');
+    if (typedTarget.dataset.rolesKey !== rolesKey) {
+      typedTarget.dataset.rolesKey = rolesKey;
+      if (activeTypedInstance && typeof activeTypedInstance.destroy === 'function') {
+        activeTypedInstance.destroy();
+      }
+      activeTypedInstance = new Typed('#typed-headline', {
+        strings: s.typed_roles,
+        typeSpeed: 45,
+        backSpeed: 25,
+        backDelay: 1800,
+        loop: true
+      });
+    }
+  }
+}
+window.hydrateSiteSettingsDOM = hydrateSiteSettingsDOM;
 
 // Dynamic DOM Hydration across all pages
 function hydratePortfolioDOM() {
@@ -243,12 +881,25 @@ function hydratePortfolioDOM() {
     }
   });
 
+  // Bio / About summary
+  document.querySelectorAll('.prof-bio-text').forEach(el => {
+    el.textContent = prof.bio || "Software & AI Engineer passionate about building deep learning models, computer vision pipelines, and modern web applications.";
+  });
+
   // Contact Email
   document.querySelectorAll('.prof-email-text').forEach(el => {
     el.textContent = prof.email || "sanketsahane56@gmail.com";
   });
   document.querySelectorAll('a[href^="mailto:"]').forEach(el => {
     if (prof.email) el.href = `mailto:${prof.email}`;
+  });
+
+  // Phone
+  document.querySelectorAll('.prof-phone-text').forEach(el => {
+    el.textContent = prof.phone || "+91 9021650961";
+  });
+  document.querySelectorAll('a[href^="tel:"]').forEach(el => {
+    if (prof.phone) el.href = `tel:${prof.phone.replace(/[^0-9+]/g, '')}`;
   });
 
   // Location
@@ -260,6 +911,44 @@ function hydratePortfolioDOM() {
   document.querySelectorAll('.prof-expertise-text').forEach(el => {
     el.textContent = prof.expertise || "Data Science, AI/ML & Analytics";
   });
+
+  // Social Links: GitHub
+  const githubLinks = document.querySelectorAll('a[href*="github.com"], .github-link, a.icon.github, a[title*="GitHub"]');
+  githubLinks.forEach(el => {
+    if (prof.github) el.href = prof.github;
+  });
+
+  // Social Links: Instagram
+  const instagramLinks = document.querySelectorAll('a[href*="instagram.com"], .instagram-link, a.icon.instagram, a[title*="Instagram"]');
+  instagramLinks.forEach(el => {
+    if (prof.instagram) el.href = prof.instagram;
+  });
+
+  // Social Links: WhatsApp
+  const whatsappLinks = document.querySelectorAll('a[href*="wa.me"], a[href*="whatsapp"], .whatsapp-link, a.icon.whatsapp, a[title*="WhatsApp"]');
+  whatsappLinks.forEach(el => {
+    if (prof.whatsapp) el.href = prof.whatsapp;
+  });
+
+  // Social Links: LinkedIn
+  const linkedinLinks = document.querySelectorAll('a[href*="linkedin.com"], .linkedin-link, a.icon.linkedin, a[title*="LinkedIn"]');
+  linkedinLinks.forEach(el => {
+    if (prof.linkedin) el.href = prof.linkedin;
+  });
+
+  // Resume Download Button Links
+  if (prof.resume_url) {
+    document.querySelectorAll('a[href*="sanketr.pdf"], .btn-expensive[href*="pdf"]').forEach(el => {
+      el.href = prof.resume_url;
+    });
+  }
+
+  // Profile Image Updates
+  if (prof.profile_img) {
+    document.querySelectorAll('.profile-img').forEach(img => {
+      img.src = prof.profile_img;
+    });
+  }
 
   // Info boxes (Location, Expertise, Contact)
   const infoBoxes = document.querySelectorAll('.info-box');
@@ -280,11 +969,64 @@ function hydratePortfolioDOM() {
     badgesContainer.innerHTML = prof.badges.map(b => `<span>${b}</span>`).join('');
   }
 
-  // Render Projects & Certifications across all pages
+  // Render Menu, Site Settings, Projects, Certifications & Skills across all pages
+  hydrateMenuDOM();
+  hydrateSiteSettingsDOM();
   renderProjectsList();
   renderCertsList();
+  renderSkillsList();
 }
 window.hydratePortfolioDOM = hydratePortfolioDOM;
+
+function renderSkillsList() {
+  const containers = document.querySelectorAll('#skills-matrix-grid, .dynamic-skills-grid, #techstack-skills-grid');
+  const skills = getPortfolioSkills();
+
+  containers.forEach(container => {
+    container.innerHTML = "";
+    if (skills.length === 0) {
+      container.innerHTML = `<p style="color:#aaa; grid-column:1/-1; text-align:center; padding:30px;">No skills configured.</p>`;
+      return;
+    }
+
+    skills.forEach((sk, idx) => {
+      const card = document.createElement('div');
+      card.className = 'expertise-card';
+      card.setAttribute('data-aos', 'fade-up');
+      card.setAttribute('data-aos-delay', (idx * 50).toString());
+
+      const iconHtml = (sk.icon && (sk.icon.startsWith('fa-') || sk.icon.includes('fa-')))
+        ? `<i class="${sk.icon}"></i>`
+        : `<img src="${sk.icon || 'python.png'}" alt="${sk.name}" style="width:38px; height:38px; object-fit:contain;" onerror="this.src='python.png'">`;
+
+      const tagsList = Array.isArray(sk.tags) ? sk.tags : [];
+      const tagsHtml = tagsList.map(t => `<li>${t}</li>`).join('');
+
+      card.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px;">
+          <div class="card-icon-wrapper cyan-glow" style="margin-bottom:0;">
+            ${iconHtml}
+          </div>
+          <span style="font-size:0.85rem; font-weight:800; color:var(--neon-cyan); background:rgba(0,240,255,0.12); padding:4px 12px; border-radius:14px; border:1px solid var(--neon-cyan);">
+            ${sk.level || 85}%
+          </span>
+        </div>
+        <h3 style="margin-top:10px; margin-bottom:4px;">${sk.name}</h3>
+        <span style="font-size:0.8rem; color:var(--text-secondary); text-transform:uppercase; letter-spacing:1px; font-weight:700; display:block; margin-bottom:10px;">
+          ${sk.category || 'General'}
+        </span>
+        <div style="width:100%; height:6px; background:rgba(255,255,255,0.1); border-radius:10px; margin-bottom:15px; overflow:hidden;">
+          <div style="width:${sk.level || 85}%; height:100%; background:linear-gradient(90deg, var(--neon-cyan), #8a2be2); border-radius:10px;"></div>
+        </div>
+        <ul class="card-tags">
+          ${tagsHtml}
+        </ul>
+      `;
+      container.appendChild(card);
+    });
+  });
+}
+window.renderSkillsList = renderSkillsList;
 
 function renderProjectsList() {
   const containers = document.querySelectorAll('#projects-container, .dynamic-projects-grid');
@@ -314,7 +1056,7 @@ function renderProjectsList() {
             </div>
           </div>
           <div class="showcase-info">
-            <span class="showcase-tag">AI & Data Science</span>
+            <span class="showcase-tag">${proj.tag || 'AI & Data Science'}</span>
             <h3>${proj.title}</h3>
             <p>${proj.desc}</p>
             <a href="${proj.link || '#'}" target="${proj.link && proj.link !== '#' ? '_blank' : '_self'}" class="showcase-link">
@@ -346,16 +1088,6 @@ function renderProjectsList() {
 }
 window.renderProjectsList = renderProjectsList;
 
-function getAdminCerts() {
-  const saved = localStorage.getItem("portfolio_certs");
-  return saved ? JSON.parse(saved) : [
-    { id: 1, title: "SQL For Data Analytics", desc: "Comprehensive hands-on training with complex database queries, data manipulation, and analytics projects.", img: "SQL.jpg", tag: "Database Analytics" },
-    { id: 2, title: "SQL for Data Science Specialization", desc: "Advanced SQL data extraction, statistical aggregation, and relational database modeling for data science pipelines.", img: "data science.png", tag: "Data Science" },
-    { id: 3, title: "Generative AI Fundamentals", desc: "Certification covering Large Language Models (LLMs), prompt engineering strategies, and generative neural architectures.", img: "GI.png", tag: "Generative AI" }
-  ];
-}
-window.getAdminCerts = getAdminCerts;
-
 function renderCertsList() {
   const certsContainers = document.querySelectorAll('#certs-container, .dynamic-certs-grid');
   certsContainers.forEach(container => {
@@ -373,11 +1105,21 @@ function renderCertsList() {
       card.setAttribute('data-aos', 'fade-up');
       card.setAttribute('data-aos-delay', (idx * 100).toString());
 
+      const src = cert.img || 'profileweb.png';
+      const isPdf = src.toLowerCase().endsWith('.pdf') || src.startsWith('data:application/pdf');
+      const mediaHtml = isPdf
+        ? `<div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,rgba(0,240,255,0.12),rgba(138,43,226,0.22));color:var(--neon-cyan);">
+             <i class="fa-solid fa-file-pdf" style="font-size:3.2rem;"></i>
+             <span style="font-size:0.8rem;font-weight:700;letter-spacing:0.06em;">PDF CERTIFICATE</span>
+           </div>`
+        : `<img src="${src}" alt="${cert.title}" onerror="this.src='profileweb.png'">`;
+      const actionLabel = isPdf ? '<i class="fa-solid fa-file-arrow-down"></i> Open PDF' : '<i class="fa-solid fa-expand"></i> View High-Res';
+
       card.innerHTML = `
-        <div class="showcase-img-box" style="height: 200px; cursor: pointer;" onclick="typeof openCertModal !== 'undefined' ? openCertModal('${cert.img}') : (typeof openLightbox !== 'undefined' ? openLightbox('${cert.img}') : null)">
-          <img src="${cert.img}" alt="${cert.title}" onerror="this.src='profileweb.png'">
+        <div class="showcase-img-box" style="height: 200px; cursor: pointer;" onclick="typeof openCertModal !== 'undefined' ? openCertModal('${src}') : window.open('${src}', '_blank')">
+          ${mediaHtml}
           <div class="showcase-overlay">
-            <span class="overlay-btn"><i class="fa-solid fa-expand"></i> View High-Res</span>
+            <span class="overlay-btn">${actionLabel}</span>
           </div>
         </div>
         <div class="showcase-info">
@@ -394,12 +1136,24 @@ window.renderCertsList = renderCertsList;
 
 // Real-time Storage Event Listener for instant multi-tab sync
 window.addEventListener('storage', (e) => {
-  if (['portfolio_projects', 'portfolio_profile', 'portfolio_certs'].includes(e.key)) {
+  if (['portfolio_projects', 'portfolio_profile', 'portfolio_certs', 'portfolio_skills', 'portfolio_menu', 'portfolio_site_settings'].includes(e.key)) {
     if (e.key === 'portfolio_projects' && e.newValue) {
       cachedProjects = JSON.parse(e.newValue);
     }
     if (e.key === 'portfolio_profile' && e.newValue) {
       cachedProfile = JSON.parse(e.newValue);
+    }
+    if (e.key === 'portfolio_skills' && e.newValue) {
+      cachedSkills = JSON.parse(e.newValue);
+    }
+    if (e.key === 'portfolio_certs' && e.newValue) {
+      cachedCerts = JSON.parse(e.newValue);
+    }
+    if (e.key === 'portfolio_menu' && e.newValue) {
+      cachedMenu = JSON.parse(e.newValue);
+    }
+    if (e.key === 'portfolio_site_settings' && e.newValue) {
+      cachedSiteSettings = { ...DEFAULT_SITE_SETTINGS, ...JSON.parse(e.newValue) };
     }
     hydratePortfolioDOM();
   }
@@ -683,8 +1437,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
 document.addEventListener("DOMContentLoaded", async () => {
   ensureAdminModalExists();
-  await fetchPortfolioProjectsFromDB();
-  await fetchPortfolioProfileFromDB();
+  await Promise.all([
+    fetchPortfolioProjectsFromDB(),
+    fetchPortfolioProfileFromDB(),
+    fetchPortfolioSkillsFromDB(),
+    fetchPortfolioCertsFromDB(),
+    fetchPortfolioMenuFromDB(),
+    fetchSiteSettingsFromDB()
+  ]);
   hydratePortfolioDOM();
 });
 
@@ -1030,14 +1790,18 @@ document.addEventListener("DOMContentLoaded", () => {
 /* Typed.js Headline Initialization */
 document.addEventListener("DOMContentLoaded", () => {
   const typedTarget = document.getElementById("typed-headline");
-  if (typedTarget && typeof Typed !== "undefined") {
-    new Typed("#typed-headline", {
-      strings: [
-        "Artificial Intelligence Engineer",
-        "Machine Learning & DL Specialist",
-        "Computer Engineer",
-        "Full-Stack Software Developer"
-      ],
+  if (typedTarget && typeof Typed !== "undefined" && !activeTypedInstance) {
+    const roles = (cachedSiteSettings && Array.isArray(cachedSiteSettings.typed_roles) && cachedSiteSettings.typed_roles.length)
+      ? cachedSiteSettings.typed_roles
+      : [
+          "Artificial Intelligence Engineer",
+          "Machine Learning & DL Specialist",
+          "Computer Engineer",
+          "Full-Stack Software Developer"
+        ];
+    typedTarget.dataset.rolesKey = roles.join('||');
+    activeTypedInstance = new Typed("#typed-headline", {
+      strings: roles,
       typeSpeed: 45,
       backSpeed: 25,
       backDelay: 1800,
