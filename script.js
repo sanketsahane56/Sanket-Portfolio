@@ -248,6 +248,80 @@ function placeItemAtRank(fullList, itemObj, requestedRank) {
   return others.map((x, i) => ({ ...x, preference: i + 1 }));
 }
 
+// Unified Storage Layer: IndexedDB (hundreds of MB / no 5MB localStorage wall) + safe localStorage mirror
+const PortfolioIDB = (() => {
+  const DB_NAME = "sanket_portfolio_store";
+  const STORE_NAME = "kv";
+  let dbPromise = null;
+
+  function open() {
+    if (dbPromise) return dbPromise;
+    if (typeof indexedDB === "undefined") return Promise.resolve(null);
+    dbPromise = new Promise(resolve => {
+      try {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => resolve(null);
+      } catch {
+        resolve(null);
+      }
+    });
+    return dbPromise;
+  }
+
+  async function set(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      // Ignore localStorage 5MB QuotaExceededError — IndexedDB holds large/unlimited items
+    }
+    const db = await open();
+    if (!db) return;
+    return new Promise(resolve => {
+      try {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).put(value, key);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      } catch {
+        resolve(false);
+      }
+    });
+  }
+
+  async function get(key) {
+    const db = await open();
+    if (db) {
+      const val = await new Promise(resolve => {
+        try {
+          const tx = db.transaction(STORE_NAME, "readonly");
+          const req = tx.objectStore(STORE_NAME).get(key);
+          req.onsuccess = () => resolve(req.result !== undefined ? req.result : null);
+          req.onerror = () => resolve(null);
+        } catch {
+          resolve(null);
+        }
+      });
+      if (val !== null) return val;
+    }
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  return { set, get };
+})();
+window.PortfolioIDB = PortfolioIDB;
+
 // Unified file upload helper: saves to server /uploads if backend running, else Data URL
 async function uploadAssetToServer(file) {
   if (!file) return null;
@@ -284,14 +358,14 @@ async function fetchPortfolioProjectsFromDB() {
     if (res.ok) {
       window.portfolioApiOnline = true;
       cachedProjects = await res.json();
-      localStorage.setItem("portfolio_projects", JSON.stringify(cachedProjects));
+      PortfolioIDB.set("portfolio_projects", cachedProjects);
       return cachedProjects;
     }
   } catch (e) {
-    console.warn("API unavailable, falling back to localStorage", e);
+    console.warn("API unavailable, falling back to browser DB", e);
   }
-  const data = localStorage.getItem("portfolio_projects");
-  cachedProjects = data ? JSON.parse(data) : DEFAULT_PROJECTS;
+  const data = await PortfolioIDB.get("portfolio_projects");
+  cachedProjects = Array.isArray(data) ? data : DEFAULT_PROJECTS;
   return cachedProjects;
 }
 window.fetchPortfolioProjectsFromDB = fetchPortfolioProjectsFromDB;
@@ -547,14 +621,14 @@ async function fetchPortfolioCertsFromDB() {
     const res = await fetch("/api/certs");
     if (res.ok) {
       cachedCerts = await res.json();
-      localStorage.setItem("portfolio_certs", JSON.stringify(cachedCerts));
+      PortfolioIDB.set("portfolio_certs", cachedCerts);
       return cachedCerts;
     }
   } catch (e) {
-    console.warn("API unavailable, fetching certs from localStorage", e);
+    console.warn("API unavailable, fetching certs from browser DB", e);
   }
-  const data = localStorage.getItem("portfolio_certs");
-  cachedCerts = data ? JSON.parse(data) : DEFAULT_CERTS;
+  const data = await PortfolioIDB.get("portfolio_certs");
+  cachedCerts = Array.isArray(data) ? data : DEFAULT_CERTS;
   return cachedCerts;
 }
 window.fetchPortfolioCertsFromDB = fetchPortfolioCertsFromDB;
@@ -584,7 +658,7 @@ async function saveCertToDB(certObj) {
     ? { ...(certs.find(c => c.id == certObj.id) || {}), ...certObj }
     : { ...certObj, id: Date.now() };
   certs = placeItemAtRank(certs, targetObj, certObj.preference);
-  localStorage.setItem("portfolio_certs", JSON.stringify(certs));
+  PortfolioIDB.set("portfolio_certs", certs);
   cachedCerts = certs;
   hydratePortfolioDOM();
   return true;
@@ -604,10 +678,10 @@ async function reorderCertsInDB(orderArray) {
       return true;
     }
   } catch (e) {
-    console.warn("API unavailable, reordering certs in localStorage", e);
+    console.warn("API unavailable, reordering certs in browser DB", e);
   }
   const merged = applyLocalReorder(getAdminCerts(), orderArray);
-  localStorage.setItem("portfolio_certs", JSON.stringify(merged));
+  PortfolioIDB.set("portfolio_certs", merged);
   cachedCerts = merged;
   hydratePortfolioDOM();
   return true;
@@ -623,10 +697,10 @@ async function deleteCertFromDB(id) {
       return true;
     }
   } catch (e) {
-    console.warn("API unavailable, deleting cert from localStorage", e);
+    console.warn("API unavailable, deleting cert from browser DB", e);
   }
   const certs = getAdminCerts().filter(c => c.id != id).map((c, i) => ({ ...c, preference: i + 1 }));
-  localStorage.setItem("portfolio_certs", JSON.stringify(certs));
+  PortfolioIDB.set("portfolio_certs", certs);
   cachedCerts = certs;
   hydratePortfolioDOM();
   return true;
@@ -748,7 +822,7 @@ function savePortfolioSkills(skills) {
 
 function savePortfolioProjects(projects) {
   cachedProjects = projects;
-  localStorage.setItem("portfolio_projects", JSON.stringify(projects));
+  PortfolioIDB.set("portfolio_projects", projects);
   hydratePortfolioDOM();
 }
 
@@ -770,12 +844,12 @@ function resetPortfolioDefaults() {
   cachedCerts = DEFAULT_CERTS;
   cachedMenu = DEFAULT_MENU;
   cachedSiteSettings = { ...DEFAULT_SITE_SETTINGS };
-  localStorage.setItem("portfolio_projects", JSON.stringify(DEFAULT_PROJECTS));
-  localStorage.setItem("portfolio_profile", JSON.stringify(DEFAULT_PROFILE));
-  localStorage.setItem("portfolio_skills", JSON.stringify(DEFAULT_SKILLS));
-  localStorage.setItem("portfolio_certs", JSON.stringify(DEFAULT_CERTS));
-  localStorage.setItem("portfolio_menu", JSON.stringify(DEFAULT_MENU));
-  localStorage.setItem("portfolio_site_settings", JSON.stringify(DEFAULT_SITE_SETTINGS));
+  PortfolioIDB.set("portfolio_projects", DEFAULT_PROJECTS);
+  PortfolioIDB.set("portfolio_profile", DEFAULT_PROFILE);
+  PortfolioIDB.set("portfolio_skills", DEFAULT_SKILLS);
+  PortfolioIDB.set("portfolio_certs", DEFAULT_CERTS);
+  PortfolioIDB.set("portfolio_menu", DEFAULT_MENU);
+  PortfolioIDB.set("portfolio_site_settings", DEFAULT_SITE_SETTINGS);
   hydratePortfolioDOM();
 }
 

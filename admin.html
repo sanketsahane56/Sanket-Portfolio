@@ -2148,12 +2148,12 @@
           restoredServer = res.ok;
         } catch {}
         if (!restoredServer) {
-          if (parsed.projects) localStorage.setItem('portfolio_projects', JSON.stringify(parsed.projects));
-          if (parsed.skills) localStorage.setItem('portfolio_skills', JSON.stringify(parsed.skills));
-          if (parsed.certs) localStorage.setItem('portfolio_certs', JSON.stringify(parsed.certs));
-          if (parsed.menu) localStorage.setItem('portfolio_menu', JSON.stringify(parsed.menu));
-          if (parsed.profile) localStorage.setItem('portfolio_profile', JSON.stringify(parsed.profile));
-          if (parsed.settings) localStorage.setItem('portfolio_site_settings', JSON.stringify(parsed.settings));
+          if (parsed.projects) await PortfolioIDB.set('portfolio_projects', parsed.projects);
+          if (parsed.skills) await PortfolioIDB.set('portfolio_skills', parsed.skills);
+          if (parsed.certs) await PortfolioIDB.set('portfolio_certs', parsed.certs);
+          if (parsed.menu) await PortfolioIDB.set('portfolio_menu', parsed.menu);
+          if (parsed.profile) await PortfolioIDB.set('portfolio_profile', parsed.profile);
+          if (parsed.settings) await PortfolioIDB.set('portfolio_site_settings', parsed.settings);
         }
         await Promise.all([
           fetchPortfolioProjectsFromDB(),
